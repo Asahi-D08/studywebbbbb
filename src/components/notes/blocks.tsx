@@ -42,3 +42,15 @@ export function HL({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
+/** Monospace code block with an optional language label (e.g. Python, Java, SQL). */
+export function Code({ lang, children }: { lang?: string; children: string }) {
+  return (
+    <div className="notes-code">
+      {lang && <div className="notes-code-lang">{lang}</div>}
+      <pre>
+        <code>{children.replace(/^\n+|\n+$/g, "")}</code>
+      </pre>
+    </div>
+  );
+}

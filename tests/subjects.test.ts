@@ -42,11 +42,26 @@ test("economics: HL-only topics match the IB guide", () => {
   assert.ok(topics.every((tp) => !(tp.hlOnly && tp.hasHL)));
 });
 
-test("cs and math are all coming soon", () => {
-  for (const slug of ["cs", "math"]) {
-    for (const course of getSubject(slug)!.courses) {
-      assert.equal(courseProgress(course).ready, 0, `${slug}/${course.slug}`);
-    }
+test("cs: all 8 topics ready, each backed by a notes file", () => {
+  const course = getSubject("cs")!.courses[0];
+  assert.deepEqual(courseProgress(course), { ready: 8, total: 8 });
+  for (const tp of courseTopics(course)) {
+    assert.equal(tp.href, `/subjects/cs/${topicSlug(tp.code)}`);
+    const file = path.join("src/content/cs", `${topicSlug(tp.code)}.tsx`);
+    assert.ok(existsSync(file), `missing ${file}`);
+  }
+  assert.deepEqual(
+    courseTopics(course)
+      .filter((tp) => tp.hlOnly)
+      .map((tp) => tp.code),
+    ["B4"],
+  );
+  assert.ok(courseTopics(course).every((tp) => !(tp.hlOnly && tp.hasHL)));
+});
+
+test("math is coming soon", () => {
+  for (const course of getSubject("math")!.courses) {
+    assert.equal(courseProgress(course).ready, 0, `math/${course.slug}`);
   }
 });
 

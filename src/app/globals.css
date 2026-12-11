@@ -244,6 +244,62 @@ body {
   font-size: 13px;
   color: #64748b;
 }
+.notes code {
+  border-radius: 0.25rem;
+  background: #eef3f9;
+  padding: 0.1rem 0.35rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875em;
+  color: #152d4b;
+}
+.dark .notes code {
+  background: rgba(138, 167, 203, 0.14);
+  color: #d9e3f0;
+}
+.notes-code {
+  margin: 0.9rem 0;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background: #f8fafc;
+}
+.dark .notes-code {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.75);
+}
+.notes-code-lang {
+  border-bottom: 1px solid #e2e8f0;
+  background: #eef3f9;
+  padding: 0.2rem 0.75rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1b3a61;
+}
+.dark .notes-code-lang {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background: rgba(138, 167, 203, 0.1);
+  color: #b6c8e0;
+}
+.notes-code pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 0.75rem 0.95rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.notes-code pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  color: #0f172a;
+}
+.dark .notes-code pre code {
+  color: #e2e8f0;
+}
 .sl-view .hl-only {
   display: none;
 }

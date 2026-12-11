@@ -218,6 +218,17 @@ const physics: ReviewSubject = {
   ],
 };
 
+function csTopic(code: string, zh: string, en: string, hl?: "hl" | "part"): Topic {
+  return {
+    code,
+    name: { zh, en },
+    status: "ready",
+    href: `/subjects/cs/${topicSlug(code)}`,
+    hlOnly: hl === "hl",
+    hasHL: hl === "part",
+  };
+}
+
 const cs: ReviewSubject = {
   slug: "cs",
   name: { zh: "IB 计算机科学", en: "IB Computer Science" },
@@ -236,20 +247,20 @@ const cs: ReviewSubject = {
           code: "Theme A",
           title: { zh: "计算机科学概念", en: "Concepts of computer science" },
           topics: [
-            soon("A1", "计算机基础", "Computer fundamentals"),
-            soon("A2", "网络", "Networks"),
-            soon("A3", "数据库", "Databases"),
-            soon("A4", "机器学习", "Machine learning"),
+            csTopic("A1", "计算机基础", "Computer fundamentals", "part"),
+            csTopic("A2", "网络", "Networks", "part"),
+            csTopic("A3", "数据库", "Databases", "part"),
+            csTopic("A4", "机器学习", "Machine learning", "part"),
           ],
         },
         {
           code: "Theme B",
           title: { zh: "计算思维与问题解决", en: "Computational thinking and problem-solving" },
           topics: [
-            soon("B1", "计算思维", "Computational thinking"),
-            soon("B2", "程序设计", "Programming"),
-            soon("B3", "面向对象编程", "Object-oriented programming"),
-            soon("B4", "抽象数据类型", "Abstract data types", true),
+            csTopic("B1", "计算思维", "Computational thinking"),
+            csTopic("B2", "程序设计", "Programming", "part"),
+            csTopic("B3", "面向对象编程", "Object-oriented programming", "part"),
+            csTopic("B4", "抽象数据类型", "Abstract data types", "hl"),
           ],
         },
       ],

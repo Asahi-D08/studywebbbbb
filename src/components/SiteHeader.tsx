@@ -1,14 +1,16 @@
+"use client";
+
 import Link from "next/link";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { useLang } from "@/components/LangProvider";
 import { LanguageToggle } from "@/components/LanguageToggle";
-import { getLang } from "@/lib/lang-server";
-import { pick, t } from "@/lib/i18n";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { pick, t, type Lang, type Localized } from "@/lib/i18n";
 import { SUBJECTS } from "@/lib/subjects";
 
-export type Crumb = { href: string; label: string };
+export type Crumb = { href: string; label: string | Localized };
 
-export async function SiteHeader({ crumbs }: { crumbs?: Crumb[] }) {
-  const lang = await getLang();
+export function SiteHeader({ crumbs }: { crumbs?: Crumb[] }) {
+  const { lang } = useLang();
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-background dark:border-white/10">
@@ -39,7 +41,7 @@ export async function SiteHeader({ crumbs }: { crumbs?: Crumb[] }) {
               </Link>
             ))}
           </nav>
-          <LanguageToggle lang={lang} />
+          <LanguageToggle />
           <ThemeToggle />
         </div>
       </div>
@@ -47,7 +49,7 @@ export async function SiteHeader({ crumbs }: { crumbs?: Crumb[] }) {
       {crumbs && crumbs.length > 0 && (
         <div className="border-t border-slate-200/80 dark:border-white/5">
           <div className="mx-auto max-w-6xl px-6 py-2 text-sm text-slate-600 dark:text-slate-400">
-            <Breadcrumbs crumbs={crumbs} homeLabel={t("nav.home", lang)} />
+            <Breadcrumbs crumbs={crumbs} lang={lang} />
           </div>
         </div>
       )}
@@ -55,32 +57,29 @@ export async function SiteHeader({ crumbs }: { crumbs?: Crumb[] }) {
   );
 }
 
-function Breadcrumbs({ crumbs, homeLabel }: { crumbs: Crumb[]; homeLabel: string }) {
+function Breadcrumbs({ crumbs, lang }: { crumbs: Crumb[]; lang: Lang }) {
   return (
     <ol className="flex flex-wrap items-center gap-1.5">
       <li>
-        <Link
-          href="/"
-          className="hover:text-slate-900 dark:hover:text-white"
-        >
-          {homeLabel}
+        <Link href="/" className="hover:text-slate-900 dark:hover:text-white">
+          {t("nav.home", lang)}
         </Link>
       </li>
-      {crumbs.map((c, i) => (
-        <li key={c.href} className="flex items-center gap-1.5">
-          <span className="text-slate-400 dark:text-slate-600">/</span>
-          {i === crumbs.length - 1 ? (
-            <span className="text-slate-900 dark:text-white">{c.label}</span>
-          ) : (
-            <Link
-              href={c.href}
-              className="hover:text-slate-900 dark:hover:text-white"
-            >
-              {c.label}
-            </Link>
-          )}
-        </li>
-      ))}
+      {crumbs.map((c, i) => {
+        const text = typeof c.label === "string" ? c.label : pick(c.label, lang);
+        return (
+          <li key={c.href} className="flex items-center gap-1.5">
+            <span className="text-slate-400 dark:text-slate-600">/</span>
+            {i === crumbs.length - 1 ? (
+              <span className="text-slate-900 dark:text-white">{text}</span>
+            ) : (
+              <Link href={c.href} className="hover:text-slate-900 dark:hover:text-white">
+                {text}
+              </Link>
+            )}
+          </li>
+        );
+      })}
     </ol>
   );
 }

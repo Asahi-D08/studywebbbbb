@@ -1,30 +1,15 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { LANG_COOKIE, PHYS_LANG_KEY, type Lang } from "@/lib/i18n";
+import { useLang } from "@/components/LangProvider";
+import type { Lang } from "@/lib/i18n";
 
 const OPTIONS: { lang: Lang; label: string }[] = [
   { lang: "zh", label: "中文" },
   { lang: "en", label: "EN" },
 ];
 
-function persistLang(lang: Lang) {
-  document.cookie = `${LANG_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`;
-  try {
-    localStorage.setItem(PHYS_LANG_KEY, lang);
-  } catch {
-    // Storage can be unavailable (e.g. private mode); the cookie still applies.
-  }
-}
-
-export function LanguageToggle({ lang }: { lang: Lang }) {
-  const router = useRouter();
-
-  function choose(next: Lang) {
-    if (next === lang) return;
-    persistLang(next);
-    router.refresh();
-  }
+export function LanguageToggle() {
+  const { lang, setLang } = useLang();
 
   return (
     <div
@@ -36,7 +21,7 @@ export function LanguageToggle({ lang }: { lang: Lang }) {
         <button
           key={o.lang}
           type="button"
-          onClick={() => choose(o.lang)}
+          onClick={() => setLang(o.lang)}
           aria-pressed={lang === o.lang}
           className={`rounded-md px-2 py-1 text-[11px] font-medium transition ${
             lang === o.lang
